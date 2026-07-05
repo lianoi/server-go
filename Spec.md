@@ -12,6 +12,8 @@
 | /items | GET | getItemsHandlerFunc | refer to [GetItems Handler](#getitemshandler) |
 | /item | POST | createItemHandlerFunc | refer to [CreateItem Handler](#createitemhandler) |
 
+- There should be a separate router module to define those route and the corresponding handler function.
+
 ## Data Structure
 
 ### DataStructure-GetItemResponse

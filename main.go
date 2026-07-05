@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/lianoi/server-go/internal/handlers"
+	"github.com/lianoi/server-go/internal/router"
 )
 
 func main() {
@@ -14,10 +14,7 @@ func main() {
 		addr = ":" + port
 	}
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", handlers.HealthCheckHandlerFunc)
-	mux.HandleFunc("GET /items", handlers.GetItemsHandlerFunc)
-	mux.HandleFunc("POST /item", handlers.CreateItemHandlerFunc)
+	mux := router.New()
 
 	log.Printf("server listening on %s", addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
