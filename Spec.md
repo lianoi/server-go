@@ -1,5 +1,7 @@
 # Specification
 
+Please ask me for permission in case of any write operation from agent!
+
 ## Router
 
 - This project is a golang project, a go module should be initiated, whose root path should be the remote repository `https://github.com/lianoi/server-go.git`
