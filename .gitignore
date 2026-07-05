@@ -24,3 +24,6 @@ vendor/
 
 # OS
 .DS_Store
+
+# Runtime storage
+file_store/item_objects.csv
