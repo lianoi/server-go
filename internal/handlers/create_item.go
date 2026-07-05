@@ -3,8 +3,8 @@ package handlers
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
+	"strings"
 
 	"github.com/google/uuid"
 	"github.com/lianoi/server-go/internal/models"
@@ -14,30 +14,33 @@ import (
 var getItems = storage.GetItems
 
 func decodeCreateItemRequest(r *http.Request) (models.CreateItemRequest, error) {
-	body, err := io.ReadAll(r.Body)
-	if err != nil {
-		return models.CreateItemRequest{}, fmt.Errorf("read request body: %w", err)
-	}
-
-	var raw map[string]json.RawMessage
-	if err := json.Unmarshal(body, &raw); err != nil {
-		return models.CreateItemRequest{}, fmt.Errorf("decode request body: %w", err)
-	}
-
-	requiredFields := []string{"name", "price", "available"}
-	for _, field := range requiredFields {
-		if _, ok := raw[field]; !ok {
-			return models.CreateItemRequest{}, fmt.Errorf("missing required field: %s", field)
-		}
-	}
+	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
 
 	var request models.CreateItemRequest
-	if err := json.Unmarshal(body, &request); err != nil {
-		return models.CreateItemRequest{}, fmt.Errorf("unmarshal request body: %w", err)
+	if err := dec.Decode(&request); err != nil {
+		return models.CreateItemRequest{}, fmt.Errorf("decode request body: %w", err)
+	}
+	if dec.More() {
+		return models.CreateItemRequest{}, fmt.Errorf("unexpected data after request body")
 	}
 
-	if request.Name == "" {
+	// Required fields: a nil pointer means the key was absent from the body.
+	if request.Name == nil {
+		return models.CreateItemRequest{}, fmt.Errorf("missing required field: name")
+	}
+	if request.Price == nil {
+		return models.CreateItemRequest{}, fmt.Errorf("missing required field: price")
+	}
+	if request.Available == nil {
+		return models.CreateItemRequest{}, fmt.Errorf("missing required field: available")
+	}
+
+	if strings.TrimSpace(*request.Name) == "" {
 		return models.CreateItemRequest{}, fmt.Errorf("name must not be empty")
+	}
+	if *request.Price < 0 {
+		return models.CreateItemRequest{}, fmt.Errorf("price must not be negative")
 	}
 
 	return request, nil
@@ -47,9 +50,9 @@ func createItem(request models.CreateItemRequest) (string, error) {
 	itemID := uuid.New().String()
 	item := models.Item{
 		ItemID:      itemID,
-		Name:        request.Name,
-		Price:       request.Price,
-		Available:   request.Available,
+		Name:        *request.Name,
+		Price:       *request.Price,
+		Available:   *request.Available,
 		Description: request.Description,
 	}
 

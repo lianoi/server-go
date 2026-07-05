@@ -43,12 +43,16 @@ type Item struct {
 
 ```Go
 type CreateItemRequest struct {
-    Name string `json:"name"`
-    Price float64 `json:"price"`
-    Available bool `json:"available"`
+    Name *string `json:"name"`
+    Price *float64 `json:"price"`
+    Available *bool `json:"available"`
     Description string `json:"description,omitempty"`
-} 
+}
 ```
+
+The required fields `Name`, `Price` and `Available` are pointers so that an absent
+key in the request body (`nil`) can be distinguished from a zero value such as
+`0`, `false` or `""`. The optional `Description` field remains a plain string.
 
 ### DataStructure-CreateItemResponse
 
@@ -103,6 +107,8 @@ The both fields of the response should be present in each successful call, there
 
 - The request body should follow the data structure [CreateItemRequest](#datastructure-createitemrequest).
 - The field `Description` is optional.
+- The `Price` must be non-negative value.
+- The `Name` must not be empty string.
 
 #### CreateItemHandler Response
 

@@ -14,10 +14,10 @@ type GetItemResponse struct {
 }
 
 type CreateItemRequest struct {
-	Name        string  `json:"name"`
-	Price       float64 `json:"price"`
-	Available   bool    `json:"available"`
-	Description string  `json:"description,omitempty"`
+	Name        *string  `json:"name"`
+	Price       *float64 `json:"price"`
+	Available   *bool    `json:"available"`
+	Description string   `json:"description,omitempty"`
 }
 
 type CreateItemResponse struct {
