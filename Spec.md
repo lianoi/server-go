@@ -1,6 +1,6 @@
 # Specification
 
-Please ask me for permission in case of any write operation from agent!
+Please ask me for permission in case of any write operation from agent even if I ask you to do so!
 
 ## Router
 
