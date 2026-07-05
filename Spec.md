@@ -1,6 +1,6 @@
 # Specification
 
-Please ask me for permission in case of any write operation from agent even if I ask you to do so!
+***Rule of Thumb: Please ask me for permission in case of any write operation in this project even if I ask you to do so!***
 
 ## Router
 
